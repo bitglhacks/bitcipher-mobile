@@ -1,50 +1,126 @@
-# Welcome to your Expo app 👋
+# BitCipher Mobile - Quick Start Guide
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+GitHub Repository: `https://github.com/bitglhacks/bitcipher-mobile`
 
-## Get started
+## Project Structure
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+bitcipher-mobile/
+├── app/
+│   └── index.tsx              # Main app entry with navigation
+├── src/
+│   ├── components/
+│   │   ├── ActionButton.tsx   # Reusable button component
+│   │   ├── InputBox.tsx       # Reusable input component
+│   │   └── ResultBox.tsx      # Reusable result display
+│   ├── constants/
+│   │   └── theme.ts           # Color palette and styling constants
+│   ├── screens/
+│   │   ├── EncryptScreen.tsx  # Text encryption interface
+│   │   ├── DecryptScreen.tsx  # Text decryption interface
+│   │   └── PasswordScreen.tsx # Password generation interface
+│   └── services/
+│       ├── api.ts             # API communication layer
+│       └── crypto.ts          # Local crypto utilities
+├── app.json                   # Expo configuration
+├── package.json               # Dependencies
+└── tsconfig.json             # TypeScript configuration
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Running the Application
 
-## Learn more
+### Development Mode
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+# Install dependencies
+npm install
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Start development server
+npm start
 
-## Join the community
+# In another terminal, run on Android
+npm run android
+```
 
-Join our community of developers creating universal apps.
+### Production Build
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+# Build for Android (APK)
+npx expo build:android -t apk
+
+# Build for Google Play Store (AAB)
+npx expo build:android -t app-bundle
+
+# Or using EAS Build (recommended)
+npx eas build --platform android
+```
+
+## Features Implemented
+
+### 1. Encrypt Screen
+
+- Text input for plaintext
+- Password input with validation
+- Encrypt button with loading state
+- Ciphertext result display
+- Copy to clipboard functionality
+
+### 2. Decrypt Screen
+
+- Text input for ciphertext
+- Password input with validation
+- Decrypt button with loading state
+- Plaintext result display
+- Copy to clipboard functionality
+
+### 3. Password Generator
+
+- Customizable password length (8-128 characters)
+- Toggle between API and local generation
+- Strong password generation
+- Copy to clipboard functionality
+
+## Security Features
+
+- HTTPS-only API communication
+- No local storage of sensitive data
+- Password validation (min 8 characters)
+- Input sanitization
+- Secure error handling
+- Clipboard integration for easy sharing
+
+## UI/UX Features
+
+- Dark theme with cybersecurity aesthetic
+- Bottom tab navigation
+- Responsive design
+- Touch-friendly controls
+- Loading states and feedback
+- Consistent styling system
+
+## API Integration
+
+Connects to: `https://bitcipher.onrender.com/api`
+Endpoints used:
+
+- POST `/encrypt` - Text encryption
+- POST `/decrypt` - Text decryption
+- POST `/generate-password` - Password generation
+
+## Dependencies
+
+- react-native
+- expo
+- @react-navigation/native
+- @react-navigation/bottom-tabs
+- axios
+- expo-clipboard
+- TypeScript
+
+The application is ready for production deployment on Android devices.
+
+## Android APK
+
+Download the latest BitCipher Android app:
+
+[Download BitCipher APK](https://drive.google.com/file/d/1bQDjAeKIinUYPsdQlHBlpXIv5fPgoaA0/view?usp=sharing)
